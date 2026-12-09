@@ -65,40 +65,42 @@
         </div>
     </div>
     <div class="info-banner" id="carnBanner">
-        <strong>Note on Eggs:</strong> All carnivores can eat Eggs, but only <strong>Velociraptor</strong>, <strong>Changyuraptor</strong>, <strong>Utahraptor</strong>, <strong>Pteranodon</strong>, and <strong>Tropeognathus</strong> gain diet bias from Eggs when the <strong>Nest Raider</strong> talent is specced.
+        <strong>Note on Eggs:</strong> All carnivores can eat Eggs, but only <strong>Velociraptor</strong>, <strong>Palaeophis</strong>, <strong>Utahraptor</strong>, <strong>Pteranodon</strong>, and <strong>Tropeognathus</strong> gain diet bias from Eggs when the <strong>Nest Raider</strong> talent is specced.
     </div>
     <div class="grid" id="dinoGrid"></div>
 </div>
 <script>
 const creatures = [
     { name: "Auroraceratops", type: "ai", typeName: "Playable AI", diet: ["Ferns", "Salt"], note: "Small shrine ceratopsian feeding on low vegetation and salt." },
-    { name: "Malawania", type: "ai", typeName: "Playable AI", diet: ["Fish", "Carrion", "PlayerGore"], note: "Small shrine ichthyosaur. Eats only fish and meat (no kelp)." },
-    { name: "Horseshoe Crab", type: "ai", typeName: "Playable AI", diet: ["Kelp", "Carrion", "PlayerGore"], note: "Bottom-dwelling shrine scavenger feeding on kelp and seafloor meat." },
+    { name: "Malawania", type: "ai", typeName: "Playable AI", diet: ["Fish", "Carrion", "PlayerGore"], note: "Small shrine ichthyosaur. Eats only fish and meat." },
+    { name: "Horseshoe Crab", type: "ai", typeName: "Playable AI", diet: ["Kelp", "Carrion", "PlayerGore"], note: "Small shrine scavenger feeding on kelp and meat." },
 
     { name: "Tyrannosaurus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Apex hunter and scavenger." },
-    { name: "Acrocanthosaurus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Versatile theropod capable of eating both meat and fish." },
-    { name: "Megaraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Agile hunter suited for meat and shoreline fish." },
+    { name: "Acrocanthosaurus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Apex hunter and scavenger." },
+    { name: "Megaraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Agile hunter and scavenger." },
     { name: "Utahraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Pack hunter; gains egg bias with Nest Raider." },
-    { name: "Velociraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Small carnivore; gains egg bias with Nest Raider." },
-    { name: "Changyuraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Gliding microraptorine; gains egg bias with Nest Raider." },
+    { name: "Velociraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Small pack carnivore; gains egg bias with Nest Raider." },
     { name: "Ichthyovenator", type: "carn", typeName: "Carnivore", diet: ["Fish", "Carrion", "PlayerGore", "Eggs"], note: "Semi-aquatic spinosaurid focused on fish and meat." },
-    { name: "Wiehenvenator", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Mid-sized carnivore with a meat and fish diet." },
-    { name: "Kaprosuchus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Semi-aquatic crocodylomorph eating meat, fish, and eggs." },
-    { name: "Zupaysaurus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Rotten", "Eggs"], note: "The only creature able to eat Rotten meat for diet." },
+    { name: "Wiehenvenator", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Mid-sized carnivore with meat diet." },
+    { name: "Kaprosuchus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Semi-aquatic crocodylomorph eating meat." },
+    { name: "Zupaysaurus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Rotten", "Eggs"], note: "The only creature that has to eat Rotten meat for diet." },
 
-    { name: "Coahuilaceratops", type: "omni", typeName: "Omnivore", diet: ["Ferns", "Carrion", "PlayerGore", "Fish"], note: "Omnivorous ceratopsian eating ferns, meat, and fish." },
-    { name: "Pachycephalosaurus", type: "omni", typeName: "Omnivore", diet: ["Ferns", "Carrion", "PlayerGore", "Fish"], note: "Omnivorous pachycephalosaurid eating ferns, meat, and fish." },
+    { name: "Coahuilaceratops", type: "omni", typeName: "Omnivore", diet: ["Ferns", "Carrion", "PlayerGore", "Fish", "Eggs"], note: "Omnivorous ceratopsian eating ferns, meat, fish, and eggs." },
+    { name: "Pachycephalosaurus", type: "omni", typeName: "Omnivore", diet: ["Ferns", "Carrion", "PlayerGore", "Fish", "Eggs"], note: "Omnivorous pachycephalosaurid eating ferns, meat, fish, and eggs." },
+
+
+
 
     { name: "Apatosaurus", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Salt"], note: "Requires large amounts of vegetation and regular salt." },
     { name: "Parasaurolophus", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Salt"], note: "Herd herbivore feeding on terrestrial plants and salt." },
     { name: "Saichania", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Salt"], note: "Armored herbivore foraging on ground flora and salt." },
-    { name: "Lurdusaurus", type: "herb", typeName: "Herbivore", diet: ["Kelp", "Ferns", "Salt"], note: "Semi-aquatic herbivore feeding on kelp, ferns, and salt." },
+    { name: "Lurdusaurus", type: "herb", typeName: "Herbivore", diet: ["Kelp"], note: "Semi-aquatic herbivore feeding exclusively on kelp." },
     { name: "Oryctodromeus", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Salt"], note: "Burrowing herbivore feeding on ferns and salt." },
 
-    { name: "Mosasaurus", type: "aqua", typeName: "Aquatic", diet: ["Carrion", "PlayerGore", "Fish"], note: "Apex marine predator feeding on meat and fish." },
-    { name: "Kronosaurus", type: "aqua", typeName: "Aquatic", diet: ["Carrion", "PlayerGore", "Fish"], note: "Heavy pliosaur hunting marine prey and fish." },
+    { name: "Mosasaurus", type: "aqua", typeName: "Aquatic", diet: ["Carrion", "PlayerGore"], note: "Apex marine predator feeding on meat." },
+    { name: "Kronosaurus", type: "aqua", typeName: "Aquatic", diet: ["Carrion", "PlayerGore"], note: "Heavy pliosaur hunting marine prey." },
     { name: "Elasmosaurus", type: "aqua", typeName: "Aquatic", diet: ["Fish", "Carrion", "PlayerGore"], note: "Piscivorous plesiosaur feeding on fish and meat." },
-    { name: "Palaeophis", type: "aqua", typeName: "Aquatic", diet: ["Fish", "Carrion", "PlayerGore", "Eggs"], note: "Sea snake preying on fish, meat, and coastal eggs." },
+    { name: "Palaeophis", type: "aqua", typeName: "Aquatic", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Sea snake preying on meat and eggs." },
     { name: "Archelon", type: "aqua", typeName: "Aquatic", diet: ["Kelp", "Fish"], note: "Giant marine turtle feeding on kelp and fish." },
 
     { name: "Pteranodon", type: "fly", typeName: "Flyer", diet: ["Fish", "Carrion", "PlayerGore", "Eggs"], note: "Skims fish; gains egg bias with Nest Raider." },
