@@ -8,29 +8,40 @@
         :root { --bg: #111318; --card: #191d24; --text: #e2e8f0; --muted: #8b95a5; --accent: #38bdf8; --border: #2a303c; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: var(--bg); color: var(--text); padding: 20px; line-height: 1.5; }
-        .container { max-width: 1000px; margin: 0 auto; }
+        .container { max-width: 1050px; margin: 0 auto; }
         header { text-align: center; margin-bottom: 24px; }
         h1 { font-size: 1.75rem; margin-bottom: 6px; color: #fff; }
         .subtitle { color: var(--muted); font-size: 0.95rem; }
-        .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+        .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
         input[type="text"] { width: 100%; padding: 11px 14px; border-radius: 3px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 0.95rem; outline: none; }
         input[type="text"]:focus { border-color: var(--accent); }
         .filters { display: flex; flex-wrap: wrap; gap: 6px; }
         .filter-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 7px 13px; border-radius: 3px; cursor: pointer; font-size: 0.88rem; }
         .filter-btn:hover { border-color: var(--accent); }
         .filter-btn.active { background: var(--accent); color: #0b111e; font-weight: 600; border-color: var(--accent); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+        .info-banner { background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.35); color: #fef08a; padding: 12px 15px; border-radius: 4px; margin-bottom: 18px; font-size: 0.9rem; display: none; }
+        .info-banner.visible { display: block; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; }
         .card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
         .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
         .dino-name { font-size: 1.1rem; font-weight: 700; color: #fff; }
         .badge { font-size: 0.72rem; padding: 2px 7px; border-radius: 2px; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
         .type-carn { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+        .type-omni { background: rgba(249,115,22,0.18); color: #fdba74; border: 1px solid rgba(249,115,22,0.3); }
         .type-herb { background: rgba(34,197,94,0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
         .type-aqua { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
         .type-fly  { background: rgba(168,85,247,0.18); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.3); }
         .type-ai   { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
         .diet-list { display: flex; flex-wrap: wrap; gap: 5px; }
-        .food-tag { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); padding: 3px 8px; border-radius: 2px; font-size: 0.82rem; }
+        .food-tag { padding: 3px 8px; border-radius: 2px; font-size: 0.8rem; font-weight: 600; border: 1px solid transparent; }
+        .food-fish { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+        .food-carrion { background: rgba(248, 113, 113, 0.15); color: #fca5a5; border-color: rgba(248, 113, 113, 0.3); }
+        .food-playergore { background: rgba(220, 38, 38, 0.24); color: #ef4444; border-color: rgba(220, 38, 38, 0.45); }
+        .food-salt { background: rgba(255, 255, 255, 0.12); color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
+        .food-kelp { background: rgba(45, 212, 191, 0.16); color: #2dd4bf; border-color: rgba(45, 212, 191, 0.35); }
+        .food-eggs { background: rgba(250, 204, 21, 0.16); color: #facc15; border-color: rgba(250, 204, 21, 0.35); }
+        .food-ferns { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.35); }
+        .food-rotten { background: rgba(132, 204, 22, 0.18); color: #a3e635; border-color: rgba(132, 204, 22, 0.4); }
         .notes { font-size: 0.84rem; color: var(--muted); margin-top: auto; border-top: 1px solid var(--border); padding-top: 8px; }
         .empty { color: var(--muted); grid-column: 1 / -1; text-align: center; padding: 20px; }
     </style>
@@ -42,56 +53,69 @@
         <p class="subtitle">Complete diet guide for playable dinosaurs, reptiles, and shrine AI creatures</p>
     </header>
     <div class="controls">
-        <input type="text" id="searchInput" placeholder="Search by creature or food (e.g., Rex, Crab, Malawania, Salt, Eggs)...">
+        <input type="text" id="searchInput" placeholder="Search by creature or food tag (Fish, Carrion, PlayerGore, Salt, Kelp, Eggs, Ferns, Rotten)...">
         <div class="filters" id="filterContainer">
             <button class="filter-btn active" data-filter="all">All Creatures</button>
             <button class="filter-btn" data-filter="ai">Playable AI</button>
             <button class="filter-btn" data-filter="carn">Carnivores</button>
+            <button class="filter-btn" data-filter="omni">Omnivores</button>
             <button class="filter-btn" data-filter="herb">Herbivores</button>
             <button class="filter-btn" data-filter="aqua">Aquatics</button>
             <button class="filter-btn" data-filter="fly">Flyers</button>
         </div>
     </div>
+    <div class="info-banner" id="carnBanner">
+        <strong>Note on Eggs:</strong> All carnivores can eat Eggs, but only <strong>Velociraptor</strong>, <strong>Changyuraptor</strong>, <strong>Utahraptor</strong>, <strong>Pteranodon</strong>, and <strong>Tropeognathus</strong> gain diet bias from Eggs when the <strong>Nest Raider</strong> talent is specced.
+    </div>
     <div class="grid" id="dinoGrid"></div>
 </div>
 <script>
 const creatures = [
-    { name: "Auroraceratops", type: "ai", typeName: "Playable AI", diet: ["Small Plants", "Anthills", "Tubers", "Salt"], note: "Small shrine ceratopsian. Requires a balanced mix of low foliage and insects." },
-    { name: "Malawania", type: "ai", typeName: "Playable AI", diet: ["Fish", "Kelp / Algae", "Marine Carrion"], note: "Small shrine ichthyosaur. Feeds on small fish and underwater flora." },
-    { name: "Horseshoe Crab", type: "ai", typeName: "Playable AI", diet: ["Kelp", "Seafloor Carrion", "Detritus"], note: "Bottom-dwelling shrine scavenger. Grazes on kelp and leftovers in shallow waters." },
-    { name: "Tyrannosaurus", type: "carn", typeName: "Carnivore", diet: ["Meat", "Bones", "Eggs"], note: "Apex hunter and scavenger; capable of digesting bones for satiation." },
-    { name: "Acrocanthosaurus", type: "carn", typeName: "Carnivore", diet: ["Meat", "Fish", "Eggs"], note: "Versatile theropod that can supplement its meat diet with fish." },
-    { name: "Megaraptor", type: "carn", typeName: "Carnivore", diet: ["Meat", "Fish", "Eggs"], note: "Agile hunter suited for catching small prey and shoreline fish." },
-    { name: "Utahraptor", type: "carn", typeName: "Carnivore", diet: ["Meat", "Eggs", "Insects (Juvenile)"], note: "Pack hunter that frequently raids nests." },
-    { name: "Velociraptor", type: "carn", typeName: "Carnivore", diet: ["Meat", "Eggs", "Anthills", "Small Fish"], note: "Opportunistic small carnivore relying heavily on eggs and insects early on." },
-    { name: "Ichthyovenator", type: "carn", typeName: "Carnivore", diet: ["Fish", "Meat", "Kelp"], note: "Semi-aquatic spinosaurid with a primarily piscivorous diet." },
-    { name: "Wiehenvenator", type: "carn", typeName: "Carnivore", diet: ["Meat", "Fish", "Eggs"], note: "Mid-sized carnivore with a standard balanced meat diet." },
-    { name: "Kaprosuchus", type: "carn", typeName: "Carnivore", diet: ["Meat", "Fish", "Eggs", "Bones"], note: "Semi-aquatic crocodylomorph that consumes almost any animal matter." },
-    { name: "Zupaysaurus", type: "carn", typeName: "Carnivore", diet: ["Meat", "Eggs", "Anthills"], note: "Light hunter favoring small prey, eggs, and insects." },
-    { name: "Apatosaurus", type: "herb", typeName: "Herbivore", diet: ["Conifers / High Foliage", "Ferns", "Salt"], note: "Requires massive amounts of vegetation and regular salt rock visits." },
-    { name: "Parasaurolophus", type: "herb", typeName: "Herbivore", diet: ["Bushes & Grass", "Berries", "Salt"], note: "Herd herbivore with access to a wide variety of terrestrial plants." },
-    { name: "Coahuilaceratops", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Low Foliage", "Salt"], note: "Prefers dense ground vegetation and mineral salt." },
-    { name: "Saichania", type: "herb", typeName: "Herbivore", diet: ["Tubers", "Low Bushes", "Salt"], note: "Armored ankylosaurid efficient at foraging roots and tubers." },
-    { name: "Pachycephalosaurus", type: "herb", typeName: "Herbivore", diet: ["Fruits & Berries", "Foliage", "Anthills", "Salt"], note: "Can forage on anthills to maintain optimal diet variety." },
-    { name: "Lurdusaurus", type: "herb", typeName: "Herbivore", diet: ["Kelp", "Coastal Plants", "Salt"], note: "Semi-aquatic herbivore feeding both underwater and along shorelines." },
-    { name: "Oryctodromeus", type: "herb", typeName: "Herbivore", diet: ["Tubers", "Grass", "Anthills", "Salt"], note: "Burrowing ornithopod specialized in digging up tubers." },
-    { name: "Mosasaurus", type: "aqua", typeName: "Aquatic", diet: ["Large Meat", "Fish", "Bones"], note: "Apex marine predator feeding on fish and large marine reptiles." },
-    { name: "Kronosaurus", type: "aqua", typeName: "Aquatic", diet: ["Meat", "Fish", "Shellfish / Turtles"], note: "Heavy pliosaur built for hunting large marine prey and fish." },
-    { name: "Elasmosaurus", type: "aqua", typeName: "Aquatic", diet: ["Fish", "Small Marine Prey"], note: "Specialized piscivore thriving on schools of fish." },
-    { name: "Palaeophis", type: "aqua", typeName: "Aquatic", diet: ["Fish", "Eggs", "Small Meat"], note: "Sea snake preying on fish and small coastal animals." },
-    { name: "Archelon", type: "aqua", typeName: "Aquatic", diet: ["Kelp", "Jellyfish / Fish", "Shellfish"], note: "Giant marine turtle with an omnivorous ocean diet." },
-    { name: "Pteranodon", type: "fly", typeName: "Flyer", diet: ["Fish", "Small Carrion"], note: "Piscivorous flyer that skims fish from the water surface." },
-    { name: "Tropeognathus", type: "fly", typeName: "Flyer", diet: ["Fish", "Meat", "Eggs"], note: "Larger pterosaur capable of terrestrial hunting and nest raiding." }
+    { name: "Auroraceratops", type: "ai", typeName: "Playable AI", diet: ["Ferns", "Salt"], note: "Small shrine ceratopsian feeding on low vegetation and salt." },
+    { name: "Malawania", type: "ai", typeName: "Playable AI", diet: ["Fish", "Carrion", "PlayerGore"], note: "Small shrine ichthyosaur. Eats only fish and meat (no kelp)." },
+    { name: "Horseshoe Crab", type: "ai", typeName: "Playable AI", diet: ["Kelp", "Carrion", "PlayerGore"], note: "Bottom-dwelling shrine scavenger feeding on kelp and seafloor meat." },
+
+    { name: "Tyrannosaurus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Apex hunter and scavenger." },
+    { name: "Acrocanthosaurus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Versatile theropod capable of eating both meat and fish." },
+    { name: "Megaraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Agile hunter suited for meat and shoreline fish." },
+    { name: "Utahraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Eggs"], note: "Pack hunter; gains egg bias with Nest Raider." },
+    { name: "Velociraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Small carnivore; gains egg bias with Nest Raider." },
+    { name: "Changyuraptor", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Gliding microraptorine; gains egg bias with Nest Raider." },
+    { name: "Ichthyovenator", type: "carn", typeName: "Carnivore", diet: ["Fish", "Carrion", "PlayerGore", "Eggs"], note: "Semi-aquatic spinosaurid focused on fish and meat." },
+    { name: "Wiehenvenator", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Mid-sized carnivore with a meat and fish diet." },
+    { name: "Kaprosuchus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Fish", "Eggs"], note: "Semi-aquatic crocodylomorph eating meat, fish, and eggs." },
+    { name: "Zupaysaurus", type: "carn", typeName: "Carnivore", diet: ["Carrion", "PlayerGore", "Rotten", "Eggs"], note: "The only creature able to eat Rotten meat for diet." },
+
+    { name: "Coahuilaceratops", type: "omni", typeName: "Omnivore", diet: ["Ferns", "Carrion", "PlayerGore", "Fish"], note: "Omnivorous ceratopsian eating ferns, meat, and fish." },
+    { name: "Pachycephalosaurus", type: "omni", typeName: "Omnivore", diet: ["Ferns", "Carrion", "PlayerGore", "Fish"], note: "Omnivorous pachycephalosaurid eating ferns, meat, and fish." },
+
+    { name: "Apatosaurus", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Salt"], note: "Requires large amounts of vegetation and regular salt." },
+    { name: "Parasaurolophus", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Salt"], note: "Herd herbivore feeding on terrestrial plants and salt." },
+    { name: "Saichania", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Salt"], note: "Armored herbivore foraging on ground flora and salt." },
+    { name: "Lurdusaurus", type: "herb", typeName: "Herbivore", diet: ["Kelp", "Ferns", "Salt"], note: "Semi-aquatic herbivore feeding on kelp, ferns, and salt." },
+    { name: "Oryctodromeus", type: "herb", typeName: "Herbivore", diet: ["Ferns", "Salt"], note: "Burrowing herbivore feeding on ferns and salt." },
+
+    { name: "Mosasaurus", type: "aqua", typeName: "Aquatic", diet: ["Carrion", "PlayerGore", "Fish"], note: "Apex marine predator feeding on meat and fish." },
+    { name: "Kronosaurus", type: "aqua", typeName: "Aquatic", diet: ["Carrion", "PlayerGore", "Fish"], note: "Heavy pliosaur hunting marine prey and fish." },
+    { name: "Elasmosaurus", type: "aqua", typeName: "Aquatic", diet: ["Fish", "Carrion", "PlayerGore"], note: "Piscivorous plesiosaur feeding on fish and meat." },
+    { name: "Palaeophis", type: "aqua", typeName: "Aquatic", diet: ["Fish", "Carrion", "PlayerGore", "Eggs"], note: "Sea snake preying on fish, meat, and coastal eggs." },
+    { name: "Archelon", type: "aqua", typeName: "Aquatic", diet: ["Kelp", "Fish"], note: "Giant marine turtle feeding on kelp and fish." },
+
+    { name: "Pteranodon", type: "fly", typeName: "Flyer", diet: ["Fish", "Carrion", "PlayerGore", "Eggs"], note: "Skims fish; gains egg bias with Nest Raider." },
+    { name: "Tropeognathus", type: "fly", typeName: "Flyer", diet: ["Fish", "Carrion", "PlayerGore", "Eggs"], note: "Versatile flyer; gains egg bias with Nest Raider." }
 ];
 
 const grid = document.getElementById('dinoGrid');
 const searchInput = document.getElementById('searchInput');
 const filterButtons = document.querySelectorAll('.filter-btn');
+const carnBanner = document.getElementById('carnBanner');
 let currentFilter = 'all';
 
 function renderCards() {
     const query = searchInput.value.toLowerCase().trim();
     grid.innerHTML = '';
+    carnBanner.classList.toggle('visible', currentFilter === 'carn' || currentFilter === 'all');
+
     const filtered = creatures.filter(c => (currentFilter === 'all' || c.type === currentFilter) && (c.name.toLowerCase().includes(query) || c.diet.some(d => d.toLowerCase().includes(query))));
     if (!filtered.length) {
         const empty = document.createElement('p');
@@ -116,7 +140,7 @@ function renderCards() {
         dietList.className = 'diet-list';
         c.diet.forEach(item => {
             const tag = document.createElement('span');
-            tag.className = 'food-tag';
+            tag.className = 'food-tag food-' + item.toLowerCase();
             tag.textContent = item;
             dietList.appendChild(tag);
         });
